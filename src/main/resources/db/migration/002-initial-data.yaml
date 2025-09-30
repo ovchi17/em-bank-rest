@@ -1,0 +1,26 @@
+databaseChangeLog:
+  - changeSet:
+      id: 002-data
+      author: ovc
+      changes:
+        - insert:
+            tableName: roles
+            columns:
+              - column: { name: id, valueNumeric: 1 }
+              - column: { name: name, value: "ADMIN" }
+        - insert:
+            tableName: roles
+            columns:
+              - column: { name: id, valueNumeric: 2 }
+              - column: { name: name, value: "USER" }
+
+        - insert:
+            tableName: users
+            columns:
+              - column: { name: id, valueNumeric: 1 }
+              - column: { name: name, value: "admin" }
+              - column: { name: surname, value: "admin" }
+              - column: { name: username, value: "admin" }
+              - column: { name: password_hash, value: "$2a$10$WZBu2ysWuQYI0aiGonzCneWQqphRdCldtOPhLpXR7EwEbEJAkf6wq" }
+              - column: { name: is_active, valueBoolean: true }
+              - column: { name: role_id, valueNumeric: 1 }

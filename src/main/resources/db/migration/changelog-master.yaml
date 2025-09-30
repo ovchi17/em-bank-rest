@@ -1,0 +1,7 @@
+databaseChangeLog:
+  - include:
+      file: db/migration/001-init-tables.yaml
+  - include:
+      file: db/migration/002-initial-data.yaml
+  - include:
+      file: db/migration/003-users-and-cards.yaml

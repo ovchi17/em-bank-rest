@@ -1,0 +1,877 @@
+openapi: 3.1.0
+info:
+  title: Bank Cards API
+  description: Система управления банковскими картами
+  version: v1.0
+servers:
+- url: http://localhost:8080
+  description: Generated server url
+security:
+- bearerAuth: []
+tags:
+- name: Cards
+  description: Операции с картами
+paths:
+  /api/users/{userId}:
+    get:
+      tags:
+      - user-controller
+      summary: Получить пользователя по id (админ)
+      operationId: getUser
+      parameters:
+      - name: userId
+        in: path
+        description: Id пользователя
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/UserResponse"
+    put:
+      tags:
+      - user-controller
+      summary: Обновить пользователя по id (админ)
+      operationId: updateUser
+      parameters:
+      - name: userId
+        in: path
+        description: Id пользователя
+        required: true
+        schema:
+          type: integer
+          format: int64
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserUpdateRequest"
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/UserResponse"
+  /api/users/block/{userId}:
+    post:
+      tags:
+      - user-controller
+      summary: Заблокировать пользователя по id (админ)
+      operationId: blockUserById
+      parameters:
+      - name: userId
+        in: path
+        description: Id пользователя
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/UserResponse"
+  /api/users/activate/{userId}:
+    post:
+      tags:
+      - user-controller
+      summary: Активировать пользователя по id (админ)
+      operationId: activateUserById
+      parameters:
+      - name: userId
+        in: path
+        description: Id пользователя
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/UserResponse"
+  /api/cards/updateDate/{cardId}:
+    post:
+      tags:
+      - Cards
+      summary: Обновить дату окончания работы карты по id (админ)
+      operationId: updateCardDate
+      parameters:
+      - name: cardId
+        in: path
+        description: Id карты
+        required: true
+        schema:
+          type: integer
+          format: int64
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: string
+              format: date
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/CardResponseWithUserId"
+  /api/cards/transfer:
+    post:
+      tags:
+      - Cards
+      summary: Перевести деньги с карты на карту
+      operationId: transferBetweenOwnCards
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TransferRequest"
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/TransferResponse"
+  /api/cards/request-block/{cardId}:
+    post:
+      tags:
+      - Cards
+      summary: Запросить блокировку карты по id
+      operationId: requestCardBlock
+      parameters:
+      - name: cardId
+        in: path
+        description: Id карты
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/CardResponse"
+  /api/cards/create:
+    post:
+      tags:
+      - Cards
+      summary: Создание карты (админ)
+      operationId: createCard
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateCardRequest"
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/CardResponse"
+  /api/cards/block/{cardId}:
+    post:
+      tags:
+      - Cards
+      summary: Заблокировать карту по id (админ)
+      operationId: blockCardById
+      parameters:
+      - name: cardId
+        in: path
+        description: Id карты
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/CardResponseWithUserId"
+  /api/cards/activate/{cardId}:
+    post:
+      tags:
+      - Cards
+      summary: Активировать карту по id (админ)
+      operationId: activateCardById
+      parameters:
+      - name: cardId
+        in: path
+        description: Id карты
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/CardResponseWithUserId"
+  /api/auth/register:
+    post:
+      tags:
+      - auth-controller
+      summary: Регистрация
+      operationId: register
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RegisterRequest"
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/AuthResponse"
+  /api/auth/login:
+    post:
+      tags:
+      - auth-controller
+      summary: Вход
+      operationId: login
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginRequest"
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/AuthResponse"
+  /api/users:
+    get:
+      tags:
+      - user-controller
+      summary: Список всех пользователей (админ)
+      operationId: getAllUsers
+      parameters:
+      - name: page
+        in: query
+        description: Номер страницы
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 0
+      - name: size
+        in: query
+        description: Размер страницы
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 30
+      - name: name
+        in: query
+        description: Имя (частичное совпадение)
+        required: false
+        schema:
+          type: string
+      - name: surname
+        in: query
+        description: Фамилия (частичное совпадение)
+        required: false
+        schema:
+          type: string
+      - name: active
+        in: query
+        description: Активен ли пользователь
+        required: false
+        schema:
+          type: boolean
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/PageUserResponse"
+  /api/cards:
+    get:
+      tags:
+      - Cards
+      summary: Получить все карты (админ)
+      operationId: getAllCards
+      parameters:
+      - name: page
+        in: query
+        description: Номер страницы
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 0
+      - name: size
+        in: query
+        description: Размер страницы
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 30
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/PageCardResponseWithUserId"
+  /api/cards/{userId}:
+    get:
+      tags:
+      - Cards
+      summary: Получить все карты пользователя по id (админ)
+      operationId: getAllCardsByUserId
+      parameters:
+      - name: page
+        in: query
+        description: Номер страницы
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 0
+      - name: size
+        in: query
+        description: Размер страницы
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 30
+      - name: userId
+        in: path
+        description: Id пользователя
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/PageCardResponseWithUserId"
+  /api/cards/reveal/{cardId}:
+    get:
+      tags:
+      - Cards
+      summary: Получить номер карты по id (админ)
+      operationId: revealCardNumber
+      parameters:
+      - name: cardId
+        in: path
+        description: Id карты
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/CardResponseWithCardNumAndUserId"
+  /api/cards/my:
+    get:
+      tags:
+      - Cards
+      summary: Список карт пользователя
+      operationId: getAllUserCards
+      parameters:
+      - name: page
+        in: query
+        description: Номер страницы
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 0
+      - name: size
+        in: query
+        description: Размер страницы
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 30
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/PageCardResponse"
+  /api/cards/my/{cardId}:
+    get:
+      tags:
+      - Cards
+      summary: Получить карту пользователя по id. (Только свои карты)
+      operationId: getUserCard
+      parameters:
+      - name: cardId
+        in: path
+        description: Id карты
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/CardResponse"
+  /api/cards/block-request:
+    get:
+      tags:
+      - Cards
+      summary: Получить все карты с запросом на блокировку (админ)
+      operationId: getAllCardsWithBlockRequest
+      parameters:
+      - name: page
+        in: query
+        description: Номер страницы
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 0
+      - name: size
+        in: query
+        description: Размер страницы
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 30
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/PageCardResponseWithUserId"
+  /api/users/delete/{userId}:
+    delete:
+      tags:
+      - user-controller
+      summary: Удалить пользователя по id (админ)
+      operationId: deleteUser
+      parameters:
+      - name: userId
+        in: path
+        description: Id пользователя
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        "200":
+          description: OK
+  /api/cards/delete/{cardId}:
+    delete:
+      tags:
+      - Cards
+      summary: Удалить карту по id (админ)
+      operationId: deleteCardById
+      parameters:
+      - name: cardId
+        in: path
+        description: Id карты
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        "200":
+          description: OK
+components:
+  schemas:
+    UserUpdateRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          description: Имя пользователя
+        surname:
+          type: string
+          description: Фамилия пользователя
+        active:
+          type: boolean
+          description: Статус пользователя
+        role:
+          type: string
+    UserResponse:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: Id пользователя
+        name:
+          type: string
+          description: Имя пользователя
+        surname:
+          type: string
+          description: Фамилия пользователя
+        username:
+          type: string
+          description: Логин пользователя
+        active:
+          type: boolean
+          description: Статус пользователя
+        role:
+          type: string
+          description: "Роль пользователя (USER, ADMIN)"
+    CardResponseWithUserId:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: Id карты
+        maskedCardNumber:
+          type: string
+          description: Замаскированный номер карты
+        expiryDate:
+          type: string
+          format: date
+          description: Дата окончания работы карты
+        status:
+          type: string
+          description: "Статус карты (ACTIVE, BLOCKED, EXPIRED, BLOCK_REQUEST)"
+          enum:
+          - ACTIVE
+          - BLOCKED
+          - EXPIRED
+          - BLOCK_REQUEST
+        balance:
+          type: string
+          description: Баланс карты в младшей валюте
+        userId:
+          type: integer
+          format: int64
+          description: Id пользователя
+    TransferRequest:
+      type: object
+      properties:
+        fromCardId:
+          type: integer
+          format: int64
+          description: Id карты отправления
+        toCardId:
+          type: integer
+          format: int64
+          description: Id карты получения
+        seniorAmount:
+          type: integer
+          format: int64
+          description: Сумма в старшей валюте
+        minorAmount:
+          type: integer
+          format: int64
+          description: Сумма в младшей валюте
+    TransferResponse:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: Id трансфера
+        fromCardId:
+          type: integer
+          format: int64
+          description: Id карты отправления
+        toCardId:
+          type: integer
+          format: int64
+          description: Id карты получения
+        seniorAmount:
+          type: integer
+          format: int64
+          description: Сумма в старшей валюте
+        minorAmount:
+          type: integer
+          format: int64
+          description: Сумма в младшей валюте
+        createdAt:
+          type: string
+          format: date-time
+          description: Время создания трансфера
+    CardResponse:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: Id карты
+        maskedCardNumber:
+          type: string
+          description: Замаскированный номер карты
+        expiryDate:
+          type: string
+          format: date
+          description: Дата окончания работы карты
+        status:
+          type: string
+          description: "Статус карты (ACTIVE, BLOCKED, EXPIRED, BLOCK_REQUEST)"
+          enum:
+          - ACTIVE
+          - BLOCKED
+          - EXPIRED
+          - BLOCK_REQUEST
+        balance:
+          type: string
+          description: Баланс карты в младшей валюте
+    CreateCardRequest:
+      type: object
+      properties:
+        cardNumber:
+          type: string
+          description: Номер карты
+          example: 2202777788889999
+        expiryMonth:
+          type: integer
+          format: int32
+          description: Месяц окончания работы карты
+        expiryYear:
+          type: integer
+          format: int32
+          description: Год окончания работы карты
+        seniorAmount:
+          type: integer
+          format: int64
+          description: Сумма в старшей валюте
+        minorAmount:
+          type: integer
+          format: int64
+          description: Сумма в младшей валюте
+        userId:
+          type: integer
+          format: int64
+          description: Id пользователя
+    RegisterRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          description: Имя пользователя
+        surname:
+          type: string
+          description: Фамилия пользователя
+        username:
+          type: string
+          description: Логин пользователя
+        password:
+          type: string
+          description: Пароль пользователя
+    AuthResponse:
+      type: object
+      properties:
+        token:
+          type: string
+          description: Токен
+        userId:
+          type: integer
+          format: int64
+          description: Id пользователя
+    LoginRequest:
+      type: object
+      properties:
+        username:
+          type: string
+          description: Логин пользователя
+        password:
+          type: string
+          description: Пароль пользователя
+    PageUserResponse:
+      type: object
+      properties:
+        totalElements:
+          type: integer
+          format: int64
+        totalPages:
+          type: integer
+          format: int32
+        size:
+          type: integer
+          format: int32
+        content:
+          type: array
+          items:
+            $ref: "#/components/schemas/UserResponse"
+        number:
+          type: integer
+          format: int32
+        sort:
+          $ref: "#/components/schemas/SortObject"
+        pageable:
+          $ref: "#/components/schemas/PageableObject"
+        last:
+          type: boolean
+        first:
+          type: boolean
+        numberOfElements:
+          type: integer
+          format: int32
+        empty:
+          type: boolean
+    PageableObject:
+      type: object
+      properties:
+        offset:
+          type: integer
+          format: int64
+        sort:
+          $ref: "#/components/schemas/SortObject"
+        paged:
+          type: boolean
+        pageNumber:
+          type: integer
+          format: int32
+        pageSize:
+          type: integer
+          format: int32
+        unpaged:
+          type: boolean
+    SortObject:
+      type: object
+      properties:
+        empty:
+          type: boolean
+        sorted:
+          type: boolean
+        unsorted:
+          type: boolean
+    PageCardResponseWithUserId:
+      type: object
+      properties:
+        totalElements:
+          type: integer
+          format: int64
+        totalPages:
+          type: integer
+          format: int32
+        size:
+          type: integer
+          format: int32
+        content:
+          type: array
+          items:
+            $ref: "#/components/schemas/CardResponseWithUserId"
+        number:
+          type: integer
+          format: int32
+        sort:
+          $ref: "#/components/schemas/SortObject"
+        pageable:
+          $ref: "#/components/schemas/PageableObject"
+        last:
+          type: boolean
+        first:
+          type: boolean
+        numberOfElements:
+          type: integer
+          format: int32
+        empty:
+          type: boolean
+    CardResponseWithCardNumAndUserId:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: Id карты
+        cardNum:
+          type: string
+          description: Номер карты
+        expiryDate:
+          type: string
+          format: date
+          description: Дата окончания работы карты
+        status:
+          type: string
+          description: "Статус карты (ACTIVE, BLOCKED, EXPIRED, BLOCK_REQUEST)"
+          enum:
+          - ACTIVE
+          - BLOCKED
+          - EXPIRED
+          - BLOCK_REQUEST
+        balance:
+          type: string
+          description: Баланс карты в младшей валюте
+        userId:
+          type: integer
+          format: int64
+          description: Id пользователя
+    PageCardResponse:
+      type: object
+      properties:
+        totalElements:
+          type: integer
+          format: int64
+        totalPages:
+          type: integer
+          format: int32
+        size:
+          type: integer
+          format: int32
+        content:
+          type: array
+          items:
+            $ref: "#/components/schemas/CardResponse"
+        number:
+          type: integer
+          format: int32
+        sort:
+          $ref: "#/components/schemas/SortObject"
+        pageable:
+          $ref: "#/components/schemas/PageableObject"
+        last:
+          type: boolean
+        first:
+          type: boolean
+        numberOfElements:
+          type: integer
+          format: int32
+        empty:
+          type: boolean
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

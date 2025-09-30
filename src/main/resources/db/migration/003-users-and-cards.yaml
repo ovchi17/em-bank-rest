@@ -1,0 +1,103 @@
+databaseChangeLog:
+  - changeSet:
+      id: 003-users-and-cards
+      author: ovc
+      changes:
+        - insert:
+            tableName: users
+            columns:
+              - column: { name: id, valueNumeric: 2 }
+              - column: { name: name, value: "Ivan" }
+              - column: { name: surname, value: "Petrov" }
+              - column: { name: username, value: "user1" }
+              - column: { name: password_hash, value: "$2a$10$1yJ6GGPsOVCaDGCCswskieiqKGc/jv9AYRPKf16eIfMpm2enXsTdO" }
+              - column: { name: is_active, valueBoolean: true }
+              - column: { name: role_id, valueNumeric: 2 }
+
+        - insert:
+            tableName: users
+            columns:
+              - column: { name: id, valueNumeric: 3 }
+              - column: { name: name, value: "Olga" }
+              - column: { name: surname, value: "Sidorova" }
+              - column: { name: username, value: "user2" }
+              - column: { name: password_hash, value: "$2a$10$owKTcWIyPy1lqMDYtzOmeOMX7PvWXs8DmlZXIpfrliR996NMN4ICO" }
+              - column: { name: is_active, valueBoolean: true }
+              - column: { name: role_id, valueNumeric: 2 }
+
+        - insert:
+            tableName: users
+            columns:
+              - column: { name: id, valueNumeric: 4 }
+              - column: { name: name, value: "Petr" }
+              - column: { name: surname, value: "Smirnov" }
+              - column: { name: username, value: "user3" }
+              - column: { name: password_hash, value: "$2a$10$glGI.Ed5vXQr2a5wGlmVe.YqplQJigvE0ulZsk9JVzPzORU3eL92C" }
+              - column: { name: is_active, valueBoolean: true }
+              - column: { name: role_id, valueNumeric: 2 }
+
+        - insert:
+            tableName: cards
+            columns:
+              - column: { name: id, valueNumeric: 1 }
+              - column: { name: owner_id, valueNumeric: 2 }
+              - column: { name: number_encrypted, valueComputed: "FROM_BASE64('AR4TWdNT/zRoqfRE0w33HQuPLRmHVKfunVUQkQlDZDPvLiZIQA==')" }
+              - column: { name: last4, value: "1111" }
+              - column: { name: expiry_date, valueDate: "2028-12-31" }
+              - column: { name: balance, valueNumeric: 25000 }
+              - column: { name: status, value: "ACTIVE" }
+
+        - insert:
+            tableName: cards
+            columns:
+              - column: { name: id, valueNumeric: 2 }
+              - column: { name: owner_id, valueNumeric: 2 }
+              - column: { name: number_encrypted, valueComputed: "FROM_BASE64('AR4TWdMOCjNSXgkjA3WkLy9kBEevH0HVeAWnu9tLPOAKy9KgRg==')" }
+              - column: { name: last4, value: "2222" }
+              - column: { name: expiry_date, valueDate: "2029-06-30" }
+              - column: { name: balance, valueNumeric: 13000 }
+              - column: { name: status, value: "ACTIVE" }
+
+        - insert:
+            tableName: cards
+            columns:
+              - column: { name: id, valueNumeric: 3 }
+              - column: { name: owner_id, valueNumeric: 3 }
+              - column: { name: number_encrypted, valueComputed: "FROM_BASE64('AR4TWdMtoQbmdVibYEILGqTFljm827zeyho/h0QpPi10czsgTg==')" }
+              - column: { name: last4, value: "3333" }
+              - column: { name: expiry_date, valueDate: "2028-03-31" }
+              - column: { name: balance, valueNumeric: 19999 }
+              - column: { name: status, value: "ACTIVE" }
+
+        - insert:
+            tableName: cards
+            columns:
+              - column: { name: id, valueNumeric: 4 }
+              - column: { name: owner_id, valueNumeric: 3 }
+              - column: { name: number_encrypted, valueComputed: "FROM_BASE64('AR4TWdOvUscf3mBnrvVX2Jvg8Seq9ybE8EZ0J/eruKYIJJHuSA==')" }
+              - column: { name: last4, value: "4444" }
+              - column: { name: expiry_date, valueDate: "2027-11-30" }
+              - column: { name: balance, valueNumeric: 50000 }
+              - column: { name: status, value: "ACTIVE" }
+
+        - insert:
+            tableName: cards
+            columns:
+              - column: { name: id, valueNumeric: 5 }
+              - column: { name: owner_id, valueNumeric: 3 }
+              - column: { name: number_encrypted, valueComputed: "FROM_BASE64('AR4TWdOjpEnYg1sxNRUhD6hi3S4j8dX3vxVcm3glIRPAaUhYQA==')" }
+              - column: { name: last4, value: "5555" }
+              - column: { name: expiry_date, valueDate: "2030-01-31" }
+              - column: { name: balance, valueNumeric: 123456 }
+              - column: { name: status, value: "ACTIVE" }
+
+        - insert:
+            tableName: cards
+            columns:
+              - column: { name: id, valueNumeric: 6 }
+              - column: { name: owner_id, valueNumeric: 4 }
+              - column: { name: number_encrypted, valueComputed: "FROM_BASE64('AR4TWdMl1FKptyjSrBWjUpbc/l1+glYFdUIsyrhrDKZ6oac1Vw==')" }
+              - column: { name: last4, value: "6666" }
+              - column: { name: expiry_date, valueDate: "2028-08-31" }
+              - column: { name: balance, valueNumeric: 10100 }
+              - column: { name: status, value: "ACTIVE" }

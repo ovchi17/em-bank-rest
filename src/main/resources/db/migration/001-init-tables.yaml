@@ -1,0 +1,147 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001-create-tables
+      author: ovc
+      changes:
+
+        - createTable:
+            tableName: roles
+            columns:
+              - column: { name: id, type: BIGINT, autoIncrement: true,
+                          constraints: { primaryKey: true, nullable: false } }
+              - column: { name: name, type: VARCHAR(30),
+                          constraints: { nullable: false, unique: true } }
+
+        - createTable:
+            tableName: users
+            columns:
+              - column: { name: id, type: BIGINT, autoIncrement: true,
+                          constraints: { primaryKey: true, nullable: false } }
+              - column: { name: name, type: VARCHAR(50) }
+              - column: { name: surname, type: VARCHAR(50) }
+              - column: { name: username, type: VARCHAR(50),
+                          constraints: { nullable: false, unique: true } }
+              - column: { name: password_hash, type: VARCHAR(255),
+                          constraints: { nullable: false } }
+              - column:
+                  name: is_active
+                  type: BIT(1)
+                  defaultValueComputed: "b'1'"
+                  constraints: { nullable: false }
+              - column: { name: role_id, type: BIGINT,
+                          constraints: { nullable: false } }
+
+        - addForeignKeyConstraint:
+            baseTableName: users
+            baseColumnNames: role_id
+            referencedTableName: roles
+            referencedColumnNames: id
+            onDelete: RESTRICT
+            constraintName: fk_users_role
+
+        - createIndex:
+            tableName: users
+            indexName: ix_users_username
+            unique: true
+            columns:
+              - column: { name: username }
+
+        - createTable:
+            tableName: cards
+            columns:
+              - column: { name: id, type: BIGINT, autoIncrement: true,
+                          constraints: { primaryKey: true, nullable: false } }
+              - column: { name: owner_id, type: BIGINT,
+                          constraints: { nullable: false } }
+              - column: { name: number_encrypted, type: TINYBLOB,
+                          constraints: { nullable: false } }
+              - column: { name: last4, type: VARCHAR(4),
+                          constraints: { nullable: false } }
+              - column: { name: expiry_date, type: DATE,
+                          constraints: { nullable: false } }
+              - column: { name: balance, type: BIGINT,
+                          defaultValueNumeric: 0, constraints: { nullable: false } }
+              - column: { name: created_at, type: TIMESTAMP,
+                          defaultValueComputed: CURRENT_TIMESTAMP,
+                          constraints: { nullable: false } }
+              - column: { name: status, type: VARCHAR(20),
+                          constraints: { nullable: false } }
+
+        - addForeignKeyConstraint:
+            baseTableName: cards
+            baseColumnNames: owner_id
+            referencedTableName: users
+            referencedColumnNames: id
+            onDelete: CASCADE
+            constraintName: fk_cards_owner
+
+        - createIndex:
+            tableName: cards
+            indexName: ix_cards_owner
+            columns:
+              - column: { name: owner_id }
+
+        - createIndex:
+            tableName: cards
+            indexName: ix_cards_last4
+            columns:
+              - column: { name: last4 }
+
+        - createTable:
+            tableName: transfers
+            columns:
+              - column: { name: id, type: BIGINT, autoIncrement: true,
+                          constraints: { primaryKey: true, nullable: false } }
+              - column: { name: user_id, type: BIGINT,
+                          constraints: { nullable: false } }
+              - column: { name: from_card_id, type: BIGINT,
+                          constraints: { nullable: false } }
+              - column: { name: to_card_id, type: BIGINT,
+                          constraints: { nullable: false } }
+              - column: { name: amount, type: BIGINT,
+                          constraints: { nullable: false } }
+              - column: { name: created_at, type: TIMESTAMP,
+                          defaultValueComputed: CURRENT_TIMESTAMP,
+                          constraints: { nullable: false } }
+
+        - addForeignKeyConstraint:
+            baseTableName: transfers
+            baseColumnNames: user_id
+            referencedTableName: users
+            referencedColumnNames: id
+            onDelete: RESTRICT
+            constraintName: fk_transfers_user
+
+        - addForeignKeyConstraint:
+            baseTableName: transfers
+            baseColumnNames: from_card_id
+            referencedTableName: cards
+            referencedColumnNames: id
+            onDelete: RESTRICT
+            constraintName: fk_transfers_from_card
+
+        - addForeignKeyConstraint:
+            baseTableName: transfers
+            baseColumnNames: to_card_id
+            referencedTableName: cards
+            referencedColumnNames: id
+            onDelete: RESTRICT
+            constraintName: fk_transfers_to_card
+
+        - createIndex:
+            tableName: transfers
+            indexName: ix_transfers_user
+            columns:
+              - column: { name: user_id }
+
+        - createIndex:
+            tableName: transfers
+            indexName: ix_transfers_from
+            columns:
+              - column: { name: from_card_id }
+
+        - createIndex:
+            tableName: transfers
+            indexName: ix_transfers_to
+            columns:
+              - column: { name: to_card_id }

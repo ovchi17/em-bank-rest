@@ -1,0 +1,34 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: bank-mysql
+    environment:
+      MYSQL_DATABASE: bankdb
+      MYSQL_USER: ${DB_USERNAME}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3307:3306"
+    command: ["--default-authentication-plugin=mysql_native_password"]
+    volumes:
+      - dbdata:/var/lib/mysql
+
+  app:
+    build: .
+    container_name: bank-app
+    depends_on:
+      - db
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://db:3306/bankdb?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&characterEncoding=utf8
+      SPRING_DATASOURCE_USERNAME: ${DB_USERNAME}
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD}
+      APP_SECURITY_JWT_SECRET: ${JWT_SECRET}
+      APP_SECURITY_JWT_ISSUER: bank-app
+      APP_SECURITY_JWT_EXPIRATION_MINUTES: 60
+      TINK_KEYSET_BASE64: ${TINK_KEYSET_BASE64}
+
+    ports:
+      - "8080:8080"
+
+volumes:
+  dbdata:
